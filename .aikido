@@ -1,0 +1,20 @@
+exclude:
+  paths:
+    - dev.Dockerfile
+    - e2e/acme/testdata/pebble.yaml
+    - e2e/acme/testdata/traefik-deployment-kubernetes-acme.yaml
+    - e2e/acme/testdata/traefik-deployment-vault-acme.yaml
+    - e2e/acme/testdata/traefik-rbac.yaml
+    - e2e/acme/testdata/vault.yaml
+    - e2e/acme/testdata/whoami_app_role.yaml
+    - e2e/acme/testdata/whoami_http_challenge.yaml
+    - e2e/acme/testdata/whoami_tls_challenge.yaml
+    - e2e/api_management/testdata/apiplan/redis.yaml
+    - e2e/api_management/testdata/apiplan/whoami.yaml
+    - e2e/api_management/testdata/jwt_api_auth/jwks_url/whoami.yaml
+    - e2e/api_management/testdata/jwt_api_auth/trusted_issuers/whoami.yaml
+    - e2e/api_management/testdata/ldap_api_auth/api.yaml
+    - e2e/api_management/testdata/ldap_api_auth/openldap.yaml
+    - e2e/api_management/testdata/ldap_portal_auth/openldap.yaml
+    - e2e/testdata/hub_manifests/traefik-rbac.yaml
+    - hub/dashboard/src/mocks/data/api-http_middlewares.json
