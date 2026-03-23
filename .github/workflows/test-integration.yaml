@@ -1,0 +1,42 @@
+name: 🧪 integration tests
+on:
+  issue_comment:
+    types: [created]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  # Required by dawidd6/action-download-artifact to list workflow runs
+  # and download the JUnit timing data used for integration test splitting.
+  actions: read
+  # Required for label removal
+  pull-requests: write
+
+jobs:
+  build-dashboard:
+    if: github.event.issue.pull_request && contains(github.event.comment.body, '/test-integration')
+    runs-on: ubuntu-slim
+    name: build
+    steps:
+      - run: echo "build dashboard"
+
+  build-portal:
+    if: github.event.issue.pull_request && contains(github.event.comment.body, '/test-integration')
+    runs-on: ubuntu-slim
+    name: build
+    steps:
+      - run: echo "build portal"
+
+  # This build includes a token generator, required for integration tests.
+  build-linux-amd64:
+    runs-on: ubuntu-slim
+    needs: [build-dashboard, build-portal]
+    steps:
+      - name: checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Get Traefik version
+        id: traefik
+        run: echo "build linux amd64"
